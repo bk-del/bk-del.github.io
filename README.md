@@ -4,6 +4,19 @@ A single-page engineering portfolio for Brendan Flynn, an Engineering Physics gr
 
 **This project is local only. Nothing has been deployed, pushed, or committed. There is no Git remote, deployment workflow, publishing script, or public site URL.**
 
+## Portfolio reading layout
+
+The homepage keeps the alpine introduction and presents two selected robotics
+projects, professional experience, and a smaller research entry. The ARVP
+project opens at `/#/projects/arvp`, with visible battery, layout, and recovery
+case studies and expandable technical detail. Case links support direct reload
+and browser history. Correct-AI appears in professional experience.
+
+Regenerate ARVP display crops with `node scripts/optimize-arvp.mjs` using the
+project's local Node runtime. Supplied JPEGs are preserved; displayed crops
+link to the originals. Targeted layout/navigation checks are in
+`tests/reader-layout.spec.ts`.
+
 ## Local preview
 
 Use Linux Node.js 22.12 or newer (the tested version is in `.nvmrc`). Dependencies are pinned in `package-lock.json`.

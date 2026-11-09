@@ -98,7 +98,7 @@ test('hero snow renders within budget, reveals nodes, and sleeps when disabled o
   expect(timings[Math.floor(timings.length * .95)]).toBeLessThan(25)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.getByRole('link', { name: 'Explore my work' }).click()
-  await expect(page).toHaveURL(/#systems$/)
+  await expect(page).toHaveURL(/#projects$/)
   await page.waitForTimeout(1200)
   const sleeping = await page.evaluate(() => window.snowReview.paints)
   await page.waitForTimeout(250)

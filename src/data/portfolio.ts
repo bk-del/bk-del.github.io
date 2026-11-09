@@ -48,7 +48,7 @@ export const robots = [
 ]
 
 export const arvpRoles = [
-  { title: 'Electrical Co-Lead', dates: 'Apr 2024 — Aug 2025', description: 'Led a 27-member electrical subteam—approximately 7 senior and 20 newer members. A five-phase onboarding program increased retention by 4×. Managed and supported roughly 15 projects across power, sensing, controls, communication, and safety-critical systems.' },
+  { title: 'Electrical Co-Lead', dates: 'Sep 2024 — Aug 2025', description: 'Led a 27-member electrical subteam—approximately 7 senior and 20 newer members. A five-phase onboarding program increased retention by 4×. Managed and supported roughly 15 projects across power, sensing, controls, communication, and safety-critical systems.' },
   { title: 'Senior Electrical Member / Engineer', dates: 'Oct 2022 — Apr 2024', description: 'Designed and implemented hot-swappable battery pods and backup power. Reduced battery swap time by approximately 85% and eliminated battery failures during pool tests while supporting robot electrical systems.' },
   { title: 'Sponsorship Lead', dates: 'Approx. Oct 2022 — Jan 2024', description: 'Led sponsor communication and helped secure more than $200,000 in funding and in-kind support for the team.' },
 ]
@@ -63,14 +63,13 @@ export const mission = [
 ]
 
 export const experience = [
-  { company: 'CorrectAI', role: 'Software Developer', dates: 'Jun 2026 — Present', location: 'Edmonton, Alberta', current: true, summary: 'Perception software for the road ahead.', description: 'Developing embedded LiDAR perception software for industrial road-health monitoring on NVIDIA Jetson Orin NX.', details: ['Point-cloud preprocessing, ROI filtering, voxelization, ground-plane estimation, and segmentation.', 'Spatial search, clustering, and bounding-box extraction using PCL and Eigen.', 'Configurable ROS 2 parameters, RViz visualization, and MCAP / rosbag replay validation.'], technologies: 'C++17 / ROS 2 Humble / PCL / Eigen / LiDAR / Jetson Orin NX' },
+  { company: 'Correct-AI', role: 'Software Developer', dates: 'Jun 2026 — Present', location: 'Edmonton, Alberta', current: true, summary: 'Robotics, perception, and embedded systems.', description: 'Developing perception and embedded software for industrial robotics within a small multidisciplinary team.', details: ['Work spans ROS 2, LiDAR perception, localization, sensor integration, embedded performance, and cloud-connected robotics infrastructure.'], technologies: 'C++ / Python / ROS 2 / Linux / PCL / Eigen / Jetson / Docker / AWS' },
   { company: 'ATS Corporation', role: 'Validation Engineer Intern', dates: 'May — Aug 2025', location: 'Cambridge, Ontario', current: false, summary: 'Making industrial automation verifiable.', description: 'Validated 40+ software requirements covering database transactions, material verification, and lot processing.', details: ['Built a SQL script to automate 500+ PLC parameter resets.', 'Served as a liaison between the client and controls engineers, working with repeatability, requirements, and traceability.'], technologies: 'SQL / Industrial automation / Requirements validation / PLC workflows' },
   { company: 'Dexcom', role: 'Operations Engineer Intern', dates: 'May — Aug 2023', location: 'Canada · Remote', current: false, summary: 'Traceability from manufacturing to data.', description: 'Revised DMR and configuration documentation supporting Canadian product release compliance in regulated medical-device manufacturing.', details: ['Mapped material inputs and vendors across three production lines; findings were shared with executive leadership.', 'Documented CGM sensor data flow from collection through final analysis.'], technologies: 'Manufacturing systems / Configuration documentation / Data flow / Compliance' },
 ]
 
 export const projects = [
   { title: 'Automated Feature Engineering', category: 'LLMs × tabular learning', description: 'Extended an LLM-based automated feature-engineering framework and adapted it for binary classification on financial time series.', detail: 'Experiment tracking, feature review, post-processing, feature credit assignment, and feature selection.', technologies: ['LLMs', 'XGBoost', 'Weights & Biases', 'Time series'], href: links.featureEngineering, linkLabel: 'Explore the repository', visual: 'features' },
-  { title: 'Multimodal Bitcoin Feature Pipeline', category: 'Data × machine learning', description: 'Combined OHLCV market data and financial news into aligned feature-label pairs for price forecasting.', detail: 'Summarization, sentiment classification, entity embeddings, and structured ML-ready datasets.', technologies: ['Python', 'NLP', 'PyTorch', 'Transformers'], href: links.github, linkLabel: 'View GitHub profile', visual: 'pipeline' },
 ]
 
 export const stack = [
