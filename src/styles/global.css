@@ -107,11 +107,12 @@
   .alpine-scene picture { display: contents; }
   .alpine-image, .mountain-route { position: absolute; height: 100%; width: 100%; object-fit: cover; object-position: center; }
   .mountain-route { width: max(100%, 177.684vh); left: 50%; transform: translateX(-50%); }
-  .route-lit { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--route-progress)); filter: drop-shadow(0 0 3px #c0dcec80); }
+  .route-lit { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--route-progress)); filter: drop-shadow(0 0 3px #c0dcec80); stroke-width: calc(1.45px + var(--snow-reveal, 0) * .3px); }
   .route-title { font: 400 10px var(--mono); text-transform: uppercase; letter-spacing: 1.3px; }
   .route-label { font: 400 8px 'Manrope Variable', sans-serif; letter-spacing: .2px; }
-  .route-stop { opacity: .85; }
-  .route-stop-2, .route-stop-3 { opacity: calc(.45 + var(--ascent) * .55); }
+  .route-stop { opacity: calc(.85 + var(--snow-reveal, 0) * .15); }
+  .route-stop-2, .route-stop-3 { opacity: min(1, calc(.45 + var(--ascent) * .55 + var(--snow-reveal, 0) * .22)); }
+  .route-stop > circle { filter: drop-shadow(0 0 calc(var(--snow-reveal, 0) * 3px) #c0dcec80); }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(5,12,23,.55),transparent 50%),linear-gradient(0deg,#080e16 0%,rgba(8,14,22,.4) 12%,transparent 34%,rgba(6,13,23,.16) 80%,rgba(6,13,23,.2)); pointer-events: none; }
   .atmosphere { position: absolute; width: 150%; height: 30%; bottom: -9%; left: -25%; background: radial-gradient(ellipse,#b3c9d419,transparent 62%); filter: blur(25px); animation: haze-drift 25s ease-in-out infinite alternate; pointer-events: none; opacity: calc(.5 + var(--ascent) * .5); }
   .hero-copy { position: absolute; left: var(--gutter); top: 17.5%; width: 450px; transform: translateY(calc(var(--ascent) * -35px)); opacity: calc(1 - var(--ascent) * .45); }

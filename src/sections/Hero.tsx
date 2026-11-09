@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { asset } from '../data/portfolio'
 import { Arrow } from '../components/Primitives'
-import { ParticleField } from '../effects/ParticleField'
+import { AlpineSnow } from '../effects/AlpineSnow'
 
 const route = 'M590 645 C653 611 712 635 764 593 S925 597 890 552 S1005 549 1030 487 S1119 464 1165 424 S1295 434 1278 380 S1387 362 1420 302 S1474 276 1505 183'
 const stops = [
@@ -13,6 +13,7 @@ const stops = [
 
 export function Hero({ motion }: { motion: boolean }) {
   const section = useRef<HTMLElement>(null)
+  const weatherProgress = useRef(0)
   useEffect(() => {
     const target = section.current
     if (!target) return
@@ -22,6 +23,7 @@ export function Hero({ motion }: { motion: boolean }) {
       const rect = target!.getBoundingClientRect()
       if (rect.bottom < 0 || rect.top > window.innerHeight) return
       const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)))
+      weatherProgress.current = motion ? progress : 0
       target!.style.setProperty('--ascent', String(motion ? progress : 0))
       target!.style.setProperty('--route-progress', String(motion ? .38 + progress * .62 : 1))
     }
@@ -49,12 +51,12 @@ export function Hero({ motion }: { motion: boolean }) {
             <text x={stop.x + 12} y={stop.y - 30} fill="#eef2f5" className="route-title">{stop.title}</text>
             <text x={stop.x + 12} y={stop.y - 13} fill="#c4d2df" className="route-label">{stop.label}</text>
           </g>)}
-          <circle cx="1505" cy="183" r="3" fill="#e1eef1" /><text x="1518" y="178" fill="#e1eef1" className="route-title">Next</text>
+          <g className="route-stop"><circle cx="1505" cy="183" r="3" fill="#e1eef1" /><text x="1518" y="178" fill="#e1eef1" className="route-title">Next</text></g>
         </svg>
       </div>
       <div className="hero-shade" aria-hidden="true" />
       <div className="atmosphere" aria-hidden="true" />
-      <ParticleField motion={motion} />
+      <AlpineSnow motion={motion} progress={weatherProgress} />
       <div className="hero-copy">
         <p className="eyebrow hero-eyebrow">Robotics / Software / Machine intelligence</p>
         <h1><span>Brendan</span><strong>Flynn<span className="name-period">.</span></strong></h1>
