@@ -22,7 +22,6 @@ export function Header() {
         const target = document.getElementById(item.id)
         if (target && target.getBoundingClientRect().top <= window.innerHeight * 0.45) next = item.id
       }
-      // Projects and experience are not ordered the same in the menu as on the page.
       const nearest = navigation.map(item => ({ id: item.id, top: document.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity }))
         .filter(item => item.top <= window.innerHeight * .45).sort((a, b) => b.top - a.top)[0]
       setActive(nearest?.id ?? next)

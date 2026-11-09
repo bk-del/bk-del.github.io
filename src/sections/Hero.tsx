@@ -60,7 +60,7 @@ export function Hero({ motion }: { motion: boolean }) {
         <h1><span>Brendan</span><strong>Flynn<span className="name-period">.</span></strong></h1>
         <p className="hero-statement">Robots. Intelligence.<br />Real systems.</p>
         <p className="hero-education">Engineering Physics + Computer Science<br /><span>University of Alberta</span></p>
-        <a className="hero-cta" href="#systems">Explore my work <Arrow direction="right" /></a>
+        <a className="hero-cta" href="#projects">Explore my work <Arrow direction="right" /></a>
       </div>
       <div className="hero-side-note" aria-hidden="true">A sense of direction.<br />An interest in what’s next.</div>
       <div className="hero-footer">

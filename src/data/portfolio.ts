@@ -28,10 +28,8 @@ export const links = {
 
 export const navigation = [
   { id: 'about', label: 'About' },
-  { id: 'systems', label: 'Systems' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'beyond', label: 'Beyond' },
   { id: 'contact', label: 'Contact' },
 ]
 
