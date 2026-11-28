@@ -30,10 +30,7 @@ export function AlpineSnow({ motion, progress }: { motion: boolean; progress: Re
     const hero = canvas?.closest<HTMLElement>('.hero')
     if (!canvas || !ctx || !hero) return
     const image = hero.querySelector<HTMLImageElement>('.alpine-image')!
-    const route = hero.querySelector<SVGSVGElement>('.mountain-route')!
-    const path = route.querySelector<SVGPathElement>('.route-lit')!
-    const stops = [...route.querySelectorAll<SVGGElement>('.route-stop')]
-    const quietElements = [...hero.querySelectorAll<HTMLElement | SVGElement>('.hero-copy > *, .hero-footer, .hero-side-note, .route-title, .route-label')]
+    const quietElements = [...hero.querySelectorAll<HTMLElement | SVGElement>('.hero-copy > *, .hero-footer, .hero-side-note')]
     const header = document.querySelector<HTMLElement>('header')
     if (header) quietElements.push(header)
     const sprites = makeSprites()
@@ -53,27 +50,6 @@ export function AlpineSnow({ motion, progress }: { motion: boolean; progress: Re
         return { left: rect.left - bounds.left - 8, right: rect.right - bounds.left + 8,
           top: rect.top - bounds.top - 6, bottom: rect.bottom - bounds.top + 6 }
       })
-      const matrix = route.getScreenCTM()
-      const routeVisible = route.getClientRects().length > 0
-      const length = path.getTotalLength()
-      field.nodes = routeVisible && matrix ? stops.map((stop, index) => {
-        const circle = stop.querySelector('circle')!
-        const point = new DOMPoint(circle.cx.baseVal.value, circle.cy.baseVal.value)
-        let closest = 0, distance = Infinity
-        for (let sample = 0; sample <= 80; sample++) {
-          const position = path.getPointAtLength(length * sample / 80)
-          const d = Math.hypot(position.x - point.x, position.y - point.y)
-          if (d < distance) { distance = d; closest = length * sample / 80 }
-        }
-        const a = path.getPointAtLength(Math.max(0, closest - 5)).matrixTransform(matrix)
-        const b = path.getPointAtLength(Math.min(length, closest + 5)).matrixTransform(matrix)
-        const tangentLength = Math.hypot(b.x - a.x, b.y - a.y) || 1
-        const screen = point.matrixTransform(matrix)
-        return { x: screen.x - bounds.left, y: screen.y - bounds.top,
-          tx: (b.x - a.x) / tangentLength, ty: (b.y - a.y) / tangentLength,
-          reveal: field.nodes[index]?.reveal ?? 0 }
-      }) : []
-
       // Anchor emitters to the actual image crop and scene ascent, including the
       // separate mobile artwork. Coordinates trace the snow beside the skier.
       const rect = image.getBoundingClientRect()
@@ -116,13 +92,7 @@ export function AlpineSnow({ motion, progress }: { motion: boolean; progress: Re
         ctx!.restore()
       }
       ctx!.globalAlpha = 1
-      let reveal = 0
-      stops.forEach((stop, index) => {
-        const value = field.nodes[index]?.reveal ?? 0
-        stop.style.setProperty('--snow-reveal', value.toFixed(3))
-        reveal = Math.max(reveal, value)
-      })
-      path.style.setProperty('--snow-reveal', reveal.toFixed(3))
+
     }
 
     function draw(now: number) {
@@ -199,8 +169,6 @@ export function AlpineSnow({ motion, progress }: { motion: boolean; progress: Re
       window.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave)
       window.removeEventListener('blur', leave); image.removeEventListener('load', invalidate)
       device.removeEventListener('change', resize)
-      stops.forEach(stop => stop.style.removeProperty('--snow-reveal'))
-      path.style.removeProperty('--snow-reveal')
     }
   }, [motion, progress])
   return <div className="particle-field alpine-snow" aria-hidden="true"><canvas ref={canvasRef} /></div>

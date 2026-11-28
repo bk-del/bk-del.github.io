@@ -3,6 +3,8 @@ import { arvpStories } from '../data/arvpStories'
 import { asset, links } from '../data/portfolio'
 import { ExternalLink, Eyebrow, MountainMark } from '../components/Primitives'
 
+const wiringPdf = `${import.meta.env.BASE_URL}assets/arvp/power-and-communication.pdf`
+
 type Story = typeof arvpStories[number]
 const storyById = (id: string) => arvpStories.find(story => story.id === id)!
 const photos = {
@@ -60,8 +62,8 @@ export function ArvpProject() {
       <section className="arvp-opening section-shell" aria-labelledby="arvp-title">
         <div className="arvp-opening-grid"><div>
           <Eyebrow>University of Alberta · ARVP · 2022–2025</Eyebrow>
-          <h1 id="arvp-title" tabIndex={-1}>Underwater robotics<span>Electrical design & leadership.</span></h1>
-          <p className="arvp-lede">I redesigned Arctos’s electrical packaging and external power interfaces, then co-led electrical development across the team’s vehicles. My focus grew from individual hardware fixes to systems people could maintain, repair, and keep developing.</p>
+          <h1 id="arvp-title" tabIndex={-1}>Underwater robotics<span>System design, team development & leadership.</span></h1>
+          <p className="arvp-lede">I designed and integrated electrical systems for autonomous underwater robots, working across power, communication, and physical layout. As electrical co-lead, I helped lead a 27-member team and supported about 15 subsystem projects. My co-lead and I helped develop a five-phase onboarding program that prepared new members to take ownership of hardware such as the CAN breakout board.</p>
         </div><figure className="arvp-vehicle"><img src={asset('arctos.webp')} width="808" height="610" alt="Arctos, the ARVP team’s autonomous underwater vehicle, beside the water." /><figcaption>Arctos · Autonomous underwater vehicle</figcaption></figure></div>
         <dl className="arvp-facts">
           <div><dt>Battery swaps</dt><dd>≈85% faster</dd></div>
@@ -69,7 +71,7 @@ export function ArvpProject() {
           <div><dt>Development supported</dt><dd>≈15 subsystem projects</dd></div>
           <div><dt>Formal Electrical Co-Lead</dt><dd>Sep 2024–Aug 2025</dd></div>
         </dl>
-        <nav className="arvp-jump-links" aria-label="ARVP case studies"><a href="#/projects/arvp/battery-swaps" onClick={revisitCase}>Battery pods</a><a href="#/projects/arvp/electrical-layout" onClick={revisitCase}>Electrical layout</a><a href="#/projects/arvp/recovery" onClick={revisitCase}>Competition recovery</a><a href="#/projects/arvp/supporting-work" onClick={revisitCase}>CAN & team development</a></nav>
+        <nav className="arvp-jump-links" aria-label="ARVP case studies"><a href="#/projects/arvp/battery-swaps" onClick={revisitCase}>Battery pods</a><a href="#/projects/arvp/electrical-layout" onClick={revisitCase}>Electrical layout</a><a href="#/projects/arvp/recovery" onClick={revisitCase}>Competition recovery</a><a href="#/projects/arvp/wiring" onClick={revisitCase}>Full system design</a><a href="#/projects/arvp/supporting-work" onClick={revisitCase}>CAN & team development</a></nav>
       </section>
       <div className="arvp-case-studies section-shell">
         <article className="featured-case" id="battery-swaps" tabIndex={-1} aria-labelledby="battery-title">
@@ -90,6 +92,17 @@ export function ArvpProject() {
           <div className="recovery-overview"><ProjectPhoto photo={photos.recovery} /><div><p>At RoboSub 2024, Arctos’s legacy hull flooded before finals. I was serving as temporary Electrical Co-Lead during the recovery.</p><p>Our team recovered custom electronics, repaired and pressure-tested the hull, and prepared a replacement computer. Its larger form factor forced an improvised rebuild.</p><p className="case-outcome">We received some CAN messages but could not restore stable operation in time. We did not complete the finals run.</p><p>The experience helped shape my priorities for the following year: maintenance access, adaptable packaging, and practical component replacement.</p></div></div>
           <EngineeringDetails story={recovery} />
         </article>
+        <section className="featured-case wiring-section" id="wiring" tabIndex={-1} aria-labelledby="wiring-title">
+          <Eyebrow>A closer look / System design</Eyebrow><h2 id="wiring-title">How the system comes together.</h2>
+          <p className="wiring-description">The full system design brings the new robot’s subsystems and their interfaces into one view, showing how they fit together across the vehicle.</p>
+          <details className="engineering-details">
+            <summary>Explore the full system design <span className="story-indicator" aria-hidden="true" /></summary>
+            <a className="text-link wiring-link" href={wiringPdf} target="_blank" rel="noopener noreferrer">Open full size (PDF) ↗</a>
+            <object className="wiring-pdf" data={wiringPdf} type="application/pdf" aria-label="New robot full system design">
+              <p>View the full system design in the <a href={wiringPdf} target="_blank" rel="noopener noreferrer">PDF</a>.</p>
+            </object>
+          </details>
+        </section>
         <section className="supporting-cases" id="supporting-work" tabIndex={-1} aria-labelledby="supporting-title">
           <Eyebrow>Further engineering work</Eyebrow><h2 id="supporting-title">CAN interfaces, team development & new platforms.</h2>
           {arvpStories.filter(story => ['can-interface', 'team-development', 'new-platforms'].includes(story.id)).map(story => <details className="engineering-story" id={story.id} tabIndex={-1} key={story.id}>

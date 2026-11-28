@@ -101,18 +101,11 @@
   .reading-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #9bb9ca; transform: scaleX(var(--page-progress, 0)); transform-origin: left; opacity: .65; }
 
   /* A native-scroll, gently ascending alpine scene. */
-  .hero { height: 145svh; min-height: 950px; --ascent: 0; --route-progress: .38; }
+  .hero { height: 145svh; min-height: 950px; --ascent: 0; }
   .hero-sticky { height: 100svh; min-height: 660px; position: sticky; top: 0; overflow: hidden; background: #101d32; isolation: isolate; }
   .alpine-scene { position: absolute; inset: -1px; transform: scale(calc(1 + var(--ascent) * .055)) translateY(calc(var(--ascent) * -14px)); transform-origin: 78% 32%; will-change: transform; }
   .alpine-scene picture { display: contents; }
-  .alpine-image, .mountain-route { position: absolute; height: 100%; width: 100%; object-fit: cover; object-position: center; }
-  .mountain-route { width: max(100%, 177.684vh); left: 50%; transform: translateX(-50%); }
-  .route-lit { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--route-progress)); filter: drop-shadow(0 0 3px #c0dcec80); stroke-width: calc(1.45px + var(--snow-reveal, 0) * .3px); }
-  .route-title { font: 400 10px var(--mono); text-transform: uppercase; letter-spacing: 1.3px; }
-  .route-label { font: 400 8px 'Manrope Variable', sans-serif; letter-spacing: .2px; }
-  .route-stop { opacity: calc(.85 + var(--snow-reveal, 0) * .15); }
-  .route-stop-2, .route-stop-3 { opacity: min(1, calc(.45 + var(--ascent) * .55 + var(--snow-reveal, 0) * .22)); }
-  .route-stop > circle { filter: drop-shadow(0 0 calc(var(--snow-reveal, 0) * 3px) #c0dcec80); }
+  .alpine-image { position: absolute; height: 100%; width: 100%; object-fit: cover; object-position: center; }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(5,12,23,.55),transparent 50%),linear-gradient(0deg,#080e16 0%,rgba(8,14,22,.4) 12%,transparent 34%,rgba(6,13,23,.16) 80%,rgba(6,13,23,.2)); pointer-events: none; }
   .atmosphere { position: absolute; width: 150%; height: 30%; bottom: -9%; left: -25%; background: radial-gradient(ellipse,#b3c9d419,transparent 62%); filter: blur(25px); animation: haze-drift 25s ease-in-out infinite alternate; pointer-events: none; opacity: calc(.5 + var(--ascent) * .5); }
   .hero-copy { position: absolute; left: var(--gutter); top: 17.5%; width: 450px; transform: translateY(calc(var(--ascent) * -35px)); opacity: calc(1 - var(--ascent) * .45); }
@@ -412,7 +405,6 @@
     .hero-sticky { min-height: 700px; }
     .hero-copy { top: 18%; width: 360px; }
     .alpine-image { object-position: 18% 50%; }
-    .mountain-route { display: none; }
     .hero-copy h1 { font-size: 85px; }
     .hero-side-note { display: none; }
     .hero-current { max-width: 190px; }
@@ -520,7 +512,6 @@
     .hero-sticky { height: 100svh; min-height: 690px; }
     .alpine-image { object-fit: cover; object-position: 18% 50%; }
     .alpine-scene { transform-origin: 65% 40%; }
-    .mountain-route { display: none; }
     .hero-shade { background: linear-gradient(180deg,#07102240 0%,#0710220a 20%,#07102200 43%,#0810191a 58%,#080e16dd 89%,#080e16 100%),linear-gradient(90deg,#07102220,transparent 80%); }
     .hero-copy { top: 16%; width: calc(100% - 48px); transform: none; opacity: 1; }
     .hero-eyebrow { font-size: 8px; letter-spacing: .07em; margin-bottom: 19px; white-space: nowrap; }

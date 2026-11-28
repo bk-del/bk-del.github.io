@@ -45,7 +45,7 @@ declare global {
   interface Window { snowReview: { paints: number; draws: number; lastDraws: number; durations: number[]; intervals: number[]; lastPaint: number } }
 }
 
-test('hero snow renders within budget, reveals nodes, and sleeps when disabled or offscreen', async ({ page }) => {
+test('hero snow renders without a route, stays within budget, and sleeps when disabled or offscreen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.addInitScript(() => {
@@ -85,12 +85,7 @@ test('hero snow renders within budget, reveals nodes, and sleeps when disabled o
     await page.waitForTimeout(25)
   }
   expect(await canvas.evaluate(node => (node as HTMLCanvasElement).toDataURL())).not.toEqual(initial)
-  const stop = page.locator('.route-stop-1')
-  const circle = await stop.locator('circle').first().boundingBox()
-  await page.mouse.move(circle!.x + circle!.width / 2, circle!.y + circle!.height / 2)
-  await expect.poll(() => stop.evaluate(node => Number((node as SVGElement).style.getPropertyValue('--snow-reveal')))).toBeGreaterThan(.7)
-  await page.mouse.move(20, 20)
-  await expect.poll(() => stop.evaluate(node => Number((node as SVGElement).style.getPropertyValue('--snow-reveal')))).toBeLessThan(.05)
+  await expect(page.locator('.mountain-route, .route-stop')).toHaveCount(0)
   const metrics = await page.evaluate(() => window.snowReview)
   const timings = metrics.durations.slice(5).sort((a, b) => a - b)
   const intervals = metrics.intervals.slice(5).sort((a, b) => a - b)
