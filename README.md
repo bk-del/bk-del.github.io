@@ -77,9 +77,9 @@ The helper accepts the script name too: `bash scripts/local.sh build` or `bash s
 
 Edit **`src/data/portfolio.ts`** for biography, education, focus areas, robot records, ARVP roles, employment, mission stages, software projects, stack, and personal interests.
 
-The `links` object in that same file is the central configuration for GitHub, LinkedIn, UAlberta, ARVP, project repositories, **email**, and **resume**.
+The `links` object in that same file is the central configuration for GitHub, LinkedIn, UAlberta, ARVP, project repositories, and email.
 
-`email` and `resume` are deliberately empty. No invented email address or temporary résumé URL is shown. Set `email` to your real email address. For a résumé, add your PDF under `public/` and set `resume: 'brendan-flynn-resume.pdf'`, or use an approved external HTTPS URL. Optional links appear automatically once configured. Update the LinkedIn URL there if necessary.
+Set `email` to show a direct contact link. Update the LinkedIn URL here if it changes.
 
 The multimodal pipeline links to the supplied GitHub profile because a project-specific repository URL was not provided. Replace that project's `href` when one is available. Review the current employer description when your role changes. Titles, descriptions, and basic social metadata live in `index.html`; add the real canonical and social image URLs only after a future hosting decision.
 
@@ -96,10 +96,9 @@ src/
 public/
   favicon.svg
   assets/
-    hero/           # original personal photographs; unchanged
-    robots/         # original robot/drone photographs; unchanged
-    concepts/       # original design references; unchanged
-    derived/        # clean environment and optimized WebP assets
+    arvp/           # public case-study originals and wiring diagram
+    derived/        # optimized site images
+asset-sources/      # source images and concept renders excluded from the build
 scripts/
   local.sh          # convenient use of this workspace's local Node runtime
   optimize-assets.mjs
@@ -110,10 +109,10 @@ See `ASSET_MANIFEST.md` for the original asset identities and `ASSET_NOTES.md` f
 
 ## Replace or add photography
 
-1. Keep original references intact. Add new source photography with a descriptive filename under the appropriate `public/assets/` folder.
+1. Keep original references intact. Add source photography under `asset-sources/`. Place originals in `public/assets/` only if the site links to them.
 2. Add a WebP conversion to `scripts/optimize-assets.mjs` and run `npm run assets`. Change filename references in `src/data/portfolio.ts` or the relevant section.
 3. Set correct intrinsic `width`/`height` and descriptive alt text. Preserve aspect ratio; use an intentional `object-position` for crops.
-4. The existing optimization script removes the black screenshot borders from the ski images. Kenai and Koda use a conservative flood-fill mask of near-white background pixels connected to the image edge, preserving original hardware pixels. Arctos and the annotated drone image are only encoded to WebP.
+4. Kenai and Koda use a conservative flood-fill mask of near-white background pixels connected to the image edge, preserving original hardware pixels. Arctos and the annotated drone image are only encoded to WebP.
 5. The hero has separate desktop/mobile images. If replacing the composition, update both the mobile crop and the SVG route coordinates in `Hero.tsx`.
 
 ## Accessibility and performance
@@ -132,4 +131,4 @@ The test suite checks five sizes (1920×1080, 1366×768, 820×1180, 390×844, 32
 
 **Do not deploy as part of local review.** There is no remote or deployment automation configured. The single-page architecture uses section anchors and a relative Vite base (`./`) with base-aware asset helpers, so static hosting in a repository subdirectory is straightforward.
 
-If you later explicitly decide to publish: review the working tree and all `public/` assets, configure the desired repository/domain, decide which original reference assets should be included, build locally, and publish only the reviewed static output from `dist/` using your chosen manual process. The current build copies `public/` including the original references; do that asset review before publication. See the [official Vite static deployment guide](https://vite.dev/guide/static-deploy.html#github-pages) when that decision is made. This README does not perform any external action.
+If you later explicitly decide to publish: review the working tree and all `public/` assets, configure the desired repository/domain, decide which original reference assets should be included, build locally, and publish only the reviewed static output from `dist/` using your chosen manual process. The build copies all of `public/`, including the linked ARVP originals and schematic. See the [official Vite static deployment guide](https://vite.dev/guide/static-deploy.html#github-pages) when that decision is made. This README does not perform any external action.

@@ -5,7 +5,8 @@ This folder is structured so Codex Astra can use it directly in a GitHub portfol
 ## Folder layout
 
 ```text
-public/assets/
+asset-sources/
+  alpine-clean-source.png
   hero/
     brendan-ski-reference-front.png
     brendan-ski-reference-back.png

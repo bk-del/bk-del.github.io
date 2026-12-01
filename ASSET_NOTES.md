@@ -18,7 +18,7 @@ Every supplied asset was inspected before implementation. The source/reference f
 
 Tool: built-in imagegen, edit mode. Inputs: `concepts/concept-03-selected-area-removed.png` (edit target), `hero/brendan-white-shell-reference.jpg` (jacket reference).
 
-Saved project asset: `public/assets/derived/alpine-clean-source.png`. Production derivatives: `public/assets/derived/alpine-hero.webp` and `public/assets/derived/alpine-mobile.webp`. The scene is illustrative, derived from the supplied concept; personal photography appears separately in Beyond Engineering. No real robot image was generated or replaced.
+Saved project asset: `asset-sources/alpine-clean-source.png`. Production derivatives: `public/assets/derived/alpine-hero.webp` and `public/assets/derived/alpine-mobile.webp`. The scene is illustrative, derived from the supplied concept; personal photography appears separately in Beyond Engineering. No real robot image was generated or replaced.
 
 Final prompt:
 
