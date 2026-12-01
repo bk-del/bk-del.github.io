@@ -6,6 +6,7 @@ import { About } from './sections/About'
 import { Experience } from './sections/Experience'
 import { Projects } from './sections/Projects'
 import { Research } from './sections/Research'
+import { UniversityProfile } from './sections/UniversityProfile'
 import { Contact } from './sections/Contact'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { useReveal } from './hooks/useReveal'
@@ -30,7 +31,7 @@ function Portfolio() {
   return <>
     <a className="skip-link" href="#about">Skip to portfolio content</a>
     <Header />
-    <main><Hero motion={motion} /><About /><Projects /><Experience /><Research /></main>
+    <main><Hero motion={motion} /><About /><Projects /><Experience /><Research /><UniversityProfile /></main>
     <Contact motion={motion} onToggle={toggleMotion} reducedMotion={reducedMotion} />
   </>
 }
@@ -50,8 +51,8 @@ export default function App() {
   }, [arvp])
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const section = arvp ? hash.split('/')[3] : hash.slice(1)
-      const target = document.getElementById(section || (arvp ? 'arvp-title' : 'top'))
+      const section = arvp ? hash.split('/')[3] : hash === '#/experience/correct-ai' ? 'experience' : hash.slice(1)
+      const target = document.getElementById(section || (arvp ? 'arvp-title' : 'top')) ?? (arvp ? document.getElementById('arvp-title') : null)
       if (target) {
         if (target instanceof HTMLDetailsElement) target.open = true
         if (arvp && !section) window.scrollTo({ top: 0, behavior: 'instant' })
@@ -61,5 +62,5 @@ export default function App() {
     })
     return () => cancelAnimationFrame(frame)
   }, [arvp, hash])
-  return arvp ? <ArvpProject /> : <Portfolio />
+  return arvp ? <ArvpProject section={hash.split('/')[3]} /> : <Portfolio />
 }

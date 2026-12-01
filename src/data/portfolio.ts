@@ -13,13 +13,10 @@ export const profile = {
   ],
 }
 
-// Leave email and resume empty until real, approved values are available.
-// For a local PDF, place it in public/ and set resume to "brendan-flynn-resume.pdf".
 export const links = {
   email: '',
-  resume: '',
   github: 'https://github.com/bk-del',
-  linkedin: 'https://linkedin.com/in/brendanflynn',
+  linkedin: 'https://www.linkedin.com/in/brendan-flynn-990a39267?originalSubdomain=ca',
   university: 'https://www.ualberta.ca/en/engineering/about/news/2026/march/convocation-26-brendan-flynn-bsc-in-engineering-physics.html',
   arvp: 'https://arvp.org/',
   drone: 'https://github.com/bk-del/Semi-Autonomous-Garbage-Collection-Drone',
@@ -63,9 +60,25 @@ export const mission = [
 ]
 
 export const experience = [
-  { company: 'Correct-AI', role: 'Software Developer', dates: 'Jun 2026 — Present', location: 'Edmonton, Alberta', current: true, summary: 'Robotics, perception, and embedded systems.', description: 'Developing perception and embedded software for industrial robotics within a small multidisciplinary team.', details: ['Work spans ROS 2, LiDAR perception, localization, sensor integration, embedded performance, and cloud-connected robotics infrastructure.'], technologies: 'C++ / Python / ROS 2 / Linux / PCL / Eigen / Jetson / Docker / AWS' },
-  { company: 'ATS Corporation', role: 'Validation Engineer Intern', dates: 'May — Aug 2025', location: 'Cambridge, Ontario', current: false, summary: 'Making industrial automation verifiable.', description: 'Validated 40+ software requirements covering database transactions, material verification, and lot processing.', details: ['Built a SQL script to automate 500+ PLC parameter resets.', 'Served as a liaison between the client and controls engineers, working with repeatability, requirements, and traceability.'], technologies: 'SQL / Industrial automation / Requirements validation / PLC workflows' },
-  { company: 'Dexcom', role: 'Operations Engineer Intern', dates: 'May — Aug 2023', location: 'Canada · Remote', current: false, summary: 'Traceability from manufacturing to data.', description: 'Revised DMR and configuration documentation supporting Canadian product release compliance in regulated medical-device manufacturing.', details: ['Mapped material inputs and vendors across three production lines; findings were shared with executive leadership.', 'Documented CGM sensor data flow from collection through final analysis.'], technologies: 'Manufacturing systems / Configuration documentation / Data flow / Compliance' },
+  {
+    company: 'Correct-AI',
+    role: 'Software Developer and Support',
+    dates: 'Jun 2026 — Present',
+    location: 'Edmonton, Canada',
+    current: true,
+    summary: 'Robotics, perception, and embedded systems.',
+    description: 'I work across the full development cycle for new industrial robotics products, from defining sensor requirements and evaluating hardware to developing perception software, integrating systems, and supporting products in the field.',
+    details: [
+      'Perception — Develop ROS 2 software for LiDAR point-cloud processing, ground segmentation, and geometric estimation. Work with LiDAR-inertial odometry (LIO), motion compensation, and point-cloud accumulation.',
+      'Sensor integration — Integrate LiDAR, RTK GNSS/INS, IMUs, and industrial cameras with NVIDIA Jetson hardware. Define sensor requirements and evaluate vendor options for performance, reliability, cost, and integration effort.',
+      'System reliability — Analyze recorded sensor data and profile Linux systems to investigate synchronization, communication latency, and ROS 2 middleware performance under embedded compute constraints.',
+      'Edge-to-cloud processing — Built an edge-to-cloud data pipeline and developed containerized ROS 2 workloads for cloud processing.',
+      'Customer support — Diagnose issues remotely, support software updates, and assess suspected hardware faults on deployed products.',
+    ],
+    technologies: 'C++ / Python / ROS 2 / Linux / PCL / Eigen / Jetson / Docker / AWS',
+  },
+  { company: 'ATS Corporation', role: 'Validation Engineer Intern', dates: 'May — Aug 2025', location: 'Cambridge, Ontario', current: false, summary: 'Making industrial automation verifiable.', description: 'Authored validation tests covering 40+ software and system requirements.', details: ['Automated 500+ PLC parameter resets using SQL and coordinated test criteria and system requirements with client and controls engineers.'], technologies: 'SQL / Industrial automation / Requirements validation / PLC workflows' },
+  { company: 'Dexcom', role: 'Operations Engineer Intern', dates: 'May — Aug 2023', location: 'Canada · Remote', current: false, summary: 'Traceability from manufacturing to data.', description: 'Revised DMR and configuration documentation supporting Canadian product release compliance in regulated medical-device manufacturing.', details: ['Developed a visual dependency map of vendor and material inputs across three CGM manufacturing lines, enabling cross-functional teams and executive leadership to identify supply dependencies and assess supply-chain risks.', 'Documented CGM sensor data flow from collection through final analysis.'], technologies: 'Manufacturing systems / Configuration documentation / Data flow / Compliance' },
 ]
 
 export const projects = [
@@ -73,11 +86,11 @@ export const projects = [
 ]
 
 export const stack = [
-  { category: 'Languages', items: ['C++', 'Python', 'SQL'] },
-  { category: 'Robotics / systems', items: ['ROS 2', 'Linux', 'Git', 'Jetson', 'ArduPilot', 'CAN'] },
-  { category: 'Perception', items: ['LiDAR', 'PCL', 'Eigen', 'Computer vision', 'YOLO'] },
-  { category: 'ML / data', items: ['PyTorch', 'Transformers', 'XGBoost', 'Pandas', 'Numerical tooling'] },
-  { category: 'Engineering', items: ['Altium', 'Validation', 'Sensor integration', 'Controls', 'Embedded systems'] },
+  { category: 'Programming languages', items: ['C++', 'Python', 'C', 'Bash', 'SQL', 'MATLAB'] },
+  { category: 'Robotics & perception', items: ['ROS 2 Humble', 'Eigen', 'PCL (Point Cloud Library)', 'OpenCV', 'LiDAR', 'LiDAR-inertial odometry (LIO)', 'RTK GNSS/INS', 'IMUs', 'RViz', 'Foxglove'] },
+  { category: 'Embedded systems & middleware', items: ['Linux (Ubuntu)', 'NVIDIA Jetson Orin', 'Industrial cameras', 'CAN/J1939', 'Ethernet/PoE', 'PTP/gPTP', 'DDS (Fast DDS, Cyclone DDS)', 'iceoryx', 'ROS 2 QoS', 'Linux profiling', 'ArduPilot'] },
+  { category: 'Cloud & development tools', items: ['AWS (S3, IoT Core, EventBridge, Lambda, Batch, Fargate, ECR)', 'Docker', 'GitHub Actions', 'Git', 'rclone', 'MCAP', 'Altium Designer'] },
+  { category: 'Machine learning & data', items: ['PyTorch', 'Transformers', 'YOLO', 'XGBoost', 'scikit-learn', 'Pandas'] },
 ]
 
 export const beyond = {
@@ -88,8 +101,4 @@ export const beyond = {
 
 export function asset(path: string) {
   return `${import.meta.env.BASE_URL}assets/derived/${path}`
-}
-
-export function localOrExternal(path: string) {
-  return /^(https?:|mailto:)/.test(path) ? path : `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 }

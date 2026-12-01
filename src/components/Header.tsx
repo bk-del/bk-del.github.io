@@ -59,7 +59,7 @@ export function Header() {
   }
 
   return <header className={`header ${open ? 'header--open' : ''}`} ref={header}>
-    <a href="#top" className="brand" aria-label="Brendan Flynn, back to top" onClick={() => setOpen(false)}><MountainMark /><span>Brendan Flynn<span className="brand-dot">.</span></span></a>
+    <a href="#top" className="brand" aria-label="Brendan Flynn, back to top" onClick={() => setOpen(false)}><MountainMark /><span>Brendan Flynn</span></a>
     <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}><span>{open ? 'Close' : 'Menu'}</span><span className="menu-glyph" aria-hidden="true"><i /><i /></span></button>
     <nav ref={nav} id="main-navigation" aria-label="Main navigation" className={open ? 'nav nav--open' : 'nav'}>
       {navigation.map(item => <a key={item.id} href={`#${item.id}`} className={active === item.id ? 'nav-active' : ''} aria-current={active === item.id ? 'location' : undefined} onClick={() => navigate(item.id)}>{item.label}{item.id === 'contact' && <Arrow />}</a>)}

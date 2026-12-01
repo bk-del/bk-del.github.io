@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { asset } from '../data/portfolio'
+import { asset, profile } from '../data/portfolio'
 import { Arrow } from '../components/Primitives'
 import { AlpineSnow } from '../effects/AlpineSnow'
 
@@ -25,7 +25,7 @@ export function Hero({ motion }: { motion: boolean }) {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule) }
   }, [motion])
 
-  return <section id="top" className="hero" ref={section} aria-label="Brendan Flynn — robotics, software, machine intelligence" tabIndex={-1}>
+  return <section id="top" className="hero" ref={section} aria-label="Brendan Flynn — robotics software and systems integration" tabIndex={-1}>
     <div className="hero-sticky">
       <div className="alpine-scene">
         <picture>
@@ -37,10 +37,9 @@ export function Hero({ motion }: { motion: boolean }) {
       <div className="atmosphere" aria-hidden="true" />
       <AlpineSnow motion={motion} progress={weatherProgress} />
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow">Robotics / Software / Machine intelligence</p>
-        <h1><span>Brendan</span><strong>Flynn<span className="name-period">.</span></strong></h1>
-        <p className="hero-statement">Robots. Intelligence.<br />Real systems.</p>
-        <p className="hero-education">Engineering Physics + Computer Science<br /><span>University of Alberta</span></p>
+        <h1>Brendan<br />Flynn</h1>
+        <p className="hero-statement">Robotics software and systems integration</p>
+        <p className="hero-education">{profile.degree} · {profile.minor}<br /><span>{profile.university}</span></p>
         <a className="hero-cta" href="#projects">Explore my work <Arrow direction="right" /></a>
       </div>
       <div className="hero-footer">
