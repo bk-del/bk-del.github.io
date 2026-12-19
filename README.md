@@ -30,3 +30,15 @@ Source to GitHub Actions. Then select Actions → Portfolio → Run workflow
 on `main`. This builds, tests and publishes only `dist/`. Subsequent
 releases use the same manual trigger. Verify the homepage and ARVP link
 after each release.
+
+## Quality and security
+
+Use `npm run format` to apply Prettier. Run `npm run check` with Chromium
+installed to check formatting, ESLint, Stylelint, TypeScript, the production
+build and browser tests. Stylelint skips selector specificity ordering in
+compact.css because unrelated sections share element selectors.
+
+Run `npm audit` to check the complete lockfile. CI blocks high and critical
+findings, including development dependencies. Dependabot checks npm packages
+and pinned GitHub Actions weekly. Keep secrets out of client-side code and
+Vite environment variables exposed to the browser.
