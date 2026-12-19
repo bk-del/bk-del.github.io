@@ -9,7 +9,6 @@ import { Research } from './sections/Research'
 import { UniversityProfile } from './sections/UniversityProfile'
 import { Contact } from './sections/Contact'
 import { useReducedMotion } from './hooks/useReducedMotion'
-import { useReveal } from './hooks/useReveal'
 
 function Portfolio() {
   const reducedMotion = useReducedMotion()
@@ -17,7 +16,6 @@ function Portfolio() {
     try { return localStorage.getItem('brendan-ambient-motion') !== 'off' } catch { return true }
   })
   const motion = motionPreference && !reducedMotion
-  useReveal(motion)
   useEffect(() => {
     document.documentElement.dataset.motion = motion ? 'on' : 'off'
     return () => { delete document.documentElement.dataset.motion }

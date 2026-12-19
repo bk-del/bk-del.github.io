@@ -1,13 +1,12 @@
 /* Portfolio content styles are separate from the alpine landing page. */
 .compact-about, .compact-projects, .compact-experience, .compact-research { padding-block: 64px; }
-.compact-about { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; border-bottom: 1px solid var(--line); }
+.compact-about { border-bottom: 1px solid var(--line); }
 .compact-about h2 { font-size: clamp(27px, 3vw, 38px); margin-bottom: 18px; }
 .compact-about p { max-width: 800px; color: #b9c2cc; font-size: 16px; }
 .university-profile { padding-block: 32px; border-top: 1px solid var(--line); }
 .university-profile h2 { font-size: 18px; margin-bottom: 6px; }
 .university-profile p { max-width: 800px; color: #b9c2cc; font-size: 16px; }
 .university-profile .text-link { margin-top: 10px; }
-.compact-social { display: flex; flex-direction: column; }
 .compact-section-heading { margin-bottom: 30px; }
 .compact-section-heading h2 { margin-top: 10px; font-size: clamp(32px, 4vw, 48px); }
 .compact-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -47,9 +46,6 @@
 .research-row { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 48px; margin-top: 18px; }
 .research-row h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 16px; }
 .research-row p:not(.compact-tech) { max-width: 800px; font-size: 15px; color: #b9c2cc; }
-.contact { padding-top: 64px; }
-.contact-main { padding-bottom: 36px; }
-.contact-main .display-heading { font-size: clamp(36px, 5vw, 60px); }
 
 .arvp-page { background: #080e16; }
 .arvp-project-header, .arvp-project-footer { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding-block: 24px; border-bottom: 1px solid var(--line); }
@@ -108,8 +104,7 @@
 .arvp-case-title { font-size: clamp(18px, 2vw, 24px); line-height: 1.3; }
 @media (max-width: 700px) {
   .compact-about, .compact-projects, .compact-experience, .compact-research { padding-block: 40px; }
-  .compact-about, .compact-job, .compact-skills, .research-row { grid-template-columns: 1fr; gap: 18px; }
-  .compact-social { flex-direction: row; gap: 28px; }
+  .compact-job, .compact-skills, .research-row { grid-template-columns: 1fr; gap: 18px; }
   .compact-project-grid { grid-template-columns: 1fr; gap: 20px; }
   .compact-project-image { height: 220px; }
   .compact-project-body { padding: 22px; }

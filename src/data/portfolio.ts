@@ -4,7 +4,6 @@ export const profile = {
 }
 
 export const links = {
-  email: '',
   github: 'https://github.com/bk-del',
   linkedin: 'https://www.linkedin.com/in/brendan-flynn-990a39267?originalSubdomain=ca',
   university: 'https://www.ualberta.ca/en/engineering/about/news/2026/march/convocation-26-brendan-flynn-bsc-in-engineering-physics.html',

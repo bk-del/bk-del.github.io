@@ -1,6 +1,3 @@
-import { links } from '../data/portfolio'
-import { ExternalLink } from '../components/Primitives'
-
 export function About() {
   return <section className="compact-about section-shell" id="about" aria-labelledby="about-heading" tabIndex={-1}>
     <div>
@@ -18,6 +15,5 @@ export function About() {
       <a className="about-arvp" href="#/projects/arvp">My journey at ARVP <span aria-hidden="true">→</span></a>
       <p>Growing up, I raced alpine skiing at the FIS level with Grouse Mountain and the Vancouver Ski Team. I also competed in road cycling. I still try to get out to ski and ride road and mountain bikes whenever I get the chance.</p>
     </div>
-    <div className="compact-social"><ExternalLink href={links.github}>GitHub</ExternalLink><ExternalLink href={links.linkedin}>LinkedIn</ExternalLink></div>
   </section>
 }
