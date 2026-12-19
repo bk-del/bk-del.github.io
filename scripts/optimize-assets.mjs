@@ -9,7 +9,10 @@ await mkdir(out, { recursive: true })
 // Only remove almost-white pixels connected to the exterior background.
 // This is deterministic masking, never generated or reconstructed hardware.
 async function robotCutout(name) {
-  const { data, info } = await sharp(`${source}/robots/${name}.png`).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp(`${source}/robots/${name}.png`)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
   const { width, height } = info
   const visited = new Uint8Array(width * height)
   const queue = new Int32Array(width * height)
@@ -23,21 +26,39 @@ async function robotCutout(name) {
     if (data[p * 4] < 242 || data[p * 4 + 1] < 242 || data[p * 4 + 2] < 242) return
     queue[write++] = p
   }
-  for (let x = 0; x < width; x++) { add(x, 0); add(x, height - 1) }
-  for (let y = 0; y < height; y++) { add(0, y); add(width - 1, y) }
+  for (let x = 0; x < width; x++) {
+    add(x, 0)
+    add(x, height - 1)
+  }
+  for (let y = 0; y < height; y++) {
+    add(0, y)
+    add(width - 1, y)
+  }
   while (read < write) {
     const p = queue[read++]
     data[p * 4 + 3] = 0
     const x = p % width
     const y = Math.floor(p / width)
-    add(x - 1, y); add(x + 1, y); add(x, y - 1); add(x, y + 1)
+    add(x - 1, y)
+    add(x + 1, y)
+    add(x, y - 1)
+    add(x, y + 1)
   }
-  await sharp(data, { raw: { width, height, channels: 4 } }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${out}/${name}.webp`)
+  await sharp(data, { raw: { width, height, channels: 4 } })
+    .webp({ quality: 92, alphaQuality: 100 })
+    .toFile(`${out}/${name}.webp`)
 }
 
 await Promise.all([
-  sharp(`${source}/alpine-clean-source.png`).resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 88 }).toFile(`${out}/alpine-hero.webp`),
-  sharp(`${source}/alpine-clean-source.png`).extract({ left: 210, top: 0, width: 970, height: 941 }).resize(900).webp({ quality: 86 }).toFile(`${out}/alpine-mobile.webp`),
+  sharp(`${source}/alpine-clean-source.png`)
+    .resize({ width: 1920, withoutEnlargement: true })
+    .webp({ quality: 88 })
+    .toFile(`${out}/alpine-hero.webp`),
+  sharp(`${source}/alpine-clean-source.png`)
+    .extract({ left: 210, top: 0, width: 970, height: 941 })
+    .resize(900)
+    .webp({ quality: 86 })
+    .toFile(`${out}/alpine-mobile.webp`),
   robotCutout('kenai'),
   robotCutout('koda'),
   sharp(`${source}/robots/arctos.png`).webp({ quality: 88 }).toFile(`${out}/arctos.webp`),

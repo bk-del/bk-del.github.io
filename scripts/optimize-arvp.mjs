@@ -13,8 +13,10 @@ const crops = [
 ]
 await mkdir('public/assets/derived', { recursive: true })
 for (const { id, top, height } of crops) {
-  await sharp(`public/assets/arvp/IMG_${id}.jpeg`).rotate()
+  await sharp(`public/assets/arvp/IMG_${id}.jpeg`)
+    .rotate()
     .extract({ left: 0, top, width: 709, height })
-    .webp({ quality: 88 }).toFile(`public/assets/derived/arvp-${id}-display.webp`)
+    .webp({ quality: 88 })
+    .toFile(`public/assets/derived/arvp-${id}-display.webp`)
 }
 console.log('ARVP display crops generated; originals unchanged.')

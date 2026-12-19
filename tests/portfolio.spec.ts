@@ -5,15 +5,26 @@ test('desktop project summaries, images, and accessibility', async ({ page }) =>
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('response', response => { if (response.status() >= 400 && response.url().startsWith('http://127.0.0.1:5173')) errors.push(`${response.status()}: ${response.url()}`) })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() >= 400 && response.url().startsWith('http://127.0.0.1:5173'))
+      errors.push(`${response.status()}: ${response.url()}`)
+  })
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('BrendanFlynn')
-  for (const name of ['Designing electrical systems for three underwater robots', 'Semi-autonomous garbage collection drone']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+  for (const name of [
+    'Designing electrical systems for three underwater robots',
+    'Semi-autonomous garbage collection drone',
+  ])
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   for (const image of await page.locator('img').all()) {
     await image.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()
-    await expect.poll(() => image.evaluate(node => node instanceof HTMLImageElement && node.complete && node.naturalWidth > 0)).toBe(true)
+    await expect
+      .poll(() =>
+        image.evaluate((node) => node instanceof HTMLImageElement && node.complete && node.naturalWidth > 0),
+      )
+      .toBe(true)
   }
   await expect(page.getByRole('heading', { name: 'Correct-AI', exact: true })).toBeVisible()
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0)
@@ -33,7 +44,10 @@ test('mobile menu supports focus, Escape, and section navigation', async ({ page
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   await menu.click()
-  const menuAudit = await new AxeBuilder({ page }).include('header').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+  const menuAudit = await new AxeBuilder({ page })
+    .include('header')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze()
   expect(menuAudit.violations).toEqual([])
   await page.getByRole('navigation').getByRole('link', { name: 'Projects', exact: true }).click()
   await expect(page).toHaveURL(/#projects$/)
@@ -46,11 +60,17 @@ test('mobile menu supports focus, Escape, and section navigation', async ({ page
 
 test('layout stays inside the viewport across desktop, laptop, tablet, and phone', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const [width, height] of [[1920,1080], [1366,768], [820,1180], [390,844], [320,740]]) {
+  for (const [width, height] of [
+    [1920, 1080],
+    [1366, 768],
+    [820, 1180],
+    [390, 844],
+    [320, 740],
+  ]) {
     await page.setViewportSize({ width, height })
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
-    for (const section of ['#top','#about','#projects','#experience','.compact-research','#contact']) {
+    for (const section of ['#top', '#about', '#projects', '#experience', '.compact-research', '#contact']) {
       await page.locator(section).scrollIntoViewIfNeeded()
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(overflow, `${width} × ${height} at ${section}`).toBeLessThanOrEqual(1)
@@ -66,7 +86,10 @@ test('ambient preference persists and system reduced motion overrides it', async
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Ambient motion off', exact: true })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByRole('button', { name: 'Ambient motion off', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
   await page.getByRole('button', { name: 'Ambient motion off', exact: true }).click()
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'on')
   await page.emulateMedia({ reducedMotion: 'reduce' })

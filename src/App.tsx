@@ -13,25 +13,46 @@ import { useReducedMotion } from './hooks/useReducedMotion'
 function Portfolio() {
   const reducedMotion = useReducedMotion()
   const [motionPreference, setMotionPreference] = useState(() => {
-    try { return localStorage.getItem('brendan-ambient-motion') !== 'off' } catch { return true }
+    try {
+      return localStorage.getItem('brendan-ambient-motion') !== 'off'
+    } catch {
+      return true
+    }
   })
   const motion = motionPreference && !reducedMotion
   useEffect(() => {
     document.documentElement.dataset.motion = motion ? 'on' : 'off'
-    return () => { delete document.documentElement.dataset.motion }
+    return () => {
+      delete document.documentElement.dataset.motion
+    }
   }, [motion])
   function toggleMotion() {
-    setMotionPreference(previous => {
-      try { localStorage.setItem('brendan-ambient-motion', previous ? 'off' : 'on') } catch { /* Storage is optional. */ }
+    setMotionPreference((previous) => {
+      try {
+        localStorage.setItem('brendan-ambient-motion', previous ? 'off' : 'on')
+      } catch {
+        /* Storage is optional. */
+      }
       return !previous
     })
   }
-  return <>
-    <a className="skip-link" href="#about">Skip to portfolio content</a>
-    <Header />
-    <main><Hero motion={motion} /><About /><Projects /><Experience /><Research /><UniversityProfile /></main>
-    <Contact motion={motion} onToggle={toggleMotion} reducedMotion={reducedMotion} />
-  </>
+  return (
+    <>
+      <a className="skip-link" href="#about">
+        Skip to portfolio content
+      </a>
+      <Header />
+      <main>
+        <Hero motion={motion} />
+        <About />
+        <Projects />
+        <Experience />
+        <Research />
+        <UniversityProfile />
+      </main>
+      <Contact motion={motion} onToggle={toggleMotion} reducedMotion={reducedMotion} />
+    </>
+  )
 }
 
 export default function App() {
@@ -45,12 +66,20 @@ export default function App() {
   useEffect(() => {
     const originalTitle = document.title
     if (arvp) document.title = 'ARVP — Brendan Flynn'
-    return () => { document.title = originalTitle }
+    return () => {
+      document.title = originalTitle
+    }
   }, [arvp])
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const section = arvp ? hash.split('/')[3] : hash === '#/experience/correct-ai' ? 'experience' : hash.slice(1)
-      const target = document.getElementById(section || (arvp ? 'arvp-title' : 'top')) ?? (arvp ? document.getElementById('arvp-title') : null)
+      const section = arvp
+        ? hash.split('/')[3]
+        : hash === '#/experience/correct-ai'
+          ? 'experience'
+          : hash.slice(1)
+      const target =
+        document.getElementById(section || (arvp ? 'arvp-title' : 'top')) ??
+        (arvp ? document.getElementById('arvp-title') : null)
       if (target) {
         if (target instanceof HTMLDetailsElement) target.open = true
         if (arvp && !section) window.scrollTo({ top: 0, behavior: 'instant' })
