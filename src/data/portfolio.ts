@@ -9,7 +9,7 @@ export const profile = {
   biography: [
     'I’m Brendan, an Engineering Physics graduate from the University of Alberta with a Minor in Computer Science. I work across robotics, software, and machine intelligence—connecting the algorithms to the systems they need to understand.',
     'My experience spans electrical architecture, embedded systems, sensor integration, machine learning, and validation. Three years building autonomous underwater vehicles taught me to think across disciplines, work through the interfaces, and make the whole system work.',
-    'Today, I develop LiDAR perception software at CorrectAI, bringing that systems perspective to industrial road-health monitoring.',
+    'Today, I develop LiDAR perception software at Correct-AI.',
   ],
 }
 
@@ -54,7 +54,7 @@ export const mission = [
   { title: 'Detect', detail: 'YOLOv8s identifies plastic water bottles, coffee cups, and aluminum cans from the USB camera feed.', status: 'Vision tested', hardware: 'Jetson Orin Nano · USB camera' },
   { title: 'Localize', detail: 'The vision pipeline locates the target in the image; the VL53L1X rangefinder supplies distance measurements.', status: 'Sensors integrated', hardware: 'YOLOv8s · VL53L1X rangefinder' },
   { title: 'Correct', detail: 'Target-relative x/y correction was validated against a physical ground grid to within |0.01|.', status: 'Ground-grid validated', hardware: 'ROS 2 Humble · onboard processing' },
-  { title: 'Approach', detail: 'The control system demonstrated convergence to target correction, flight-mode switching, and failsafes in simulation.', status: 'Control demonstrated in simulation', hardware: 'Holybro Pixhawk · ArduPilot' },
+  { title: 'Approach', detail: 'The control system demonstrated convergence to target correction, flight-mode switching, and failsafes in simulation.', status: 'Control demonstrated in simulation', hardware: 'Holybro Pixhawk' },
   { title: 'Confirm', detail: 'The intended mission flow combines vision and range information to assess the pickup approach. End-to-end autonomous operation was not demonstrated.', status: 'Intended mission stage', hardware: 'Camera · rangefinder · mission planning' },
   { title: 'Collect', detail: 'A passive mechanical mantis claw achieved at least one successful object pickup per battery during manual-flight testing.', status: 'Manual-flight pickup tested', hardware: 'Passive mantis claw · flight system' },
 ]
@@ -66,14 +66,14 @@ export const experience = [
     dates: 'Jun 2026 — Present',
     location: 'Edmonton, Canada',
     current: true,
-    summary: 'Robotics, perception, and embedded systems.',
-    description: 'I work across the full development cycle for new industrial robotics products, from defining sensor requirements and evaluating hardware to developing perception software, integrating systems, and supporting products in the field.',
+    summary: 'LiDAR perception and embedded systems.',
+    description: 'I work on a two-person team building a vehicle-mounted system that assesses mining haul roads as the vehicle travels. LiDAR scans reveal road edges and obstacles, while inertial measurement units (IMUs) pick up the vehicle’s response to uneven ground. A GNSS/INS unit tracks the vehicle’s position and orientation so we can locate each scan along the road.',
     details: [
-      'Perception — Develop ROS 2 software for LiDAR point-cloud processing, ground segmentation, and geometric estimation. Work with LiDAR-inertial odometry (LIO), motion compensation, and point-cloud accumulation.',
-      'Sensor integration — Integrate LiDAR, RTK GNSS/INS, IMUs, and industrial cameras with NVIDIA Jetson hardware. Define sensor requirements and evaluate vendor options for performance, reliability, cost, and integration effort.',
-      'System reliability — Analyze recorded sensor data and profile Linux systems to investigate synchronization, communication latency, and ROS 2 middleware performance under embedded compute constraints.',
-      'Edge-to-cloud processing — Built an edge-to-cloud data pipeline and developed containerized ROS 2 workloads for cloud processing.',
-      'Customer support — Diagnose issues remotely, support software updates, and assess suspected hardware faults on deployed products.',
+      'Sensor integration — I defined sensor requirements, evaluated RTK GNSS/INS and IMU vendors, and integrated LiDAR, GNSS/INS, IMUs and a camera on an NVIDIA Jetson.',
+      'Perception — I write ROS 2 software that separates the ground from other objects in 3D LiDAR scans and estimates road geometry. I work with LiDAR-inertial odometry to track vehicle motion, correct for movement during each scan and combine successive scans.',
+      'Timing and reliability — I synchronized the sensors to a common clock on the Jetson and tuned ROS 2 communication settings. In live tests, the longest gap in IMU recordings fell from 1.1 seconds to 21 milliseconds.',
+      'Cloud processing — I built the pipeline that moves data from the vehicle to the cloud and packaged ROS 2 software in containers to process it there.',
+      'Customer support — I diagnose issues remotely, support software updates, and assess suspected hardware faults on deployed products.',
     ],
     technologies: 'C++ / Python / ROS 2 / Linux / PCL / Eigen / Jetson / Docker / AWS',
   },
@@ -88,9 +88,9 @@ export const projects = [
 export const stack = [
   { category: 'Programming languages', items: ['C++', 'Python', 'C', 'Bash', 'SQL', 'MATLAB'] },
   { category: 'Robotics & perception', items: ['ROS 2 Humble', 'Eigen', 'PCL (Point Cloud Library)', 'OpenCV', 'LiDAR', 'LiDAR-inertial odometry (LIO)', 'RTK GNSS/INS', 'IMUs', 'RViz', 'Foxglove'] },
-  { category: 'Embedded systems & middleware', items: ['Linux (Ubuntu)', 'NVIDIA Jetson Orin', 'Industrial cameras', 'CAN/J1939', 'Ethernet/PoE', 'PTP/gPTP', 'DDS (Fast DDS, Cyclone DDS)', 'iceoryx', 'ROS 2 QoS', 'Linux profiling', 'ArduPilot'] },
+  { category: 'Embedded systems & middleware', items: ['Linux (Ubuntu)', 'NVIDIA Jetson Orin', 'Industrial cameras', 'CAN/J1939', 'Ethernet/PoE', 'PTP/gPTP', 'DDS (Fast DDS, Cyclone DDS)', 'iceoryx', 'ROS 2 QoS', 'Linux profiling'] },
   { category: 'Cloud & development tools', items: ['AWS (S3, IoT Core, EventBridge, Lambda, Batch, Fargate, ECR)', 'Docker', 'GitHub Actions', 'Git', 'rclone', 'MCAP', 'Altium Designer'] },
-  { category: 'Machine learning & data', items: ['PyTorch', 'Transformers', 'YOLO', 'XGBoost', 'scikit-learn', 'Pandas'] },
+  { category: 'Machine learning & data', items: ['PyTorch', 'Transformers', 'YOLO', 'XGBoost', 'Pandas'] },
 ]
 
 export const beyond = {

@@ -12,9 +12,13 @@ export function Projects() {
           <figure><img src={asset('arctos.webp')} width="808" height="610" loading="lazy" alt="Arctos, the ARVP team’s autonomous underwater vehicle, beside the water." /><figcaption>Arctos</figcaption></figure>
         </div>
         <div className="compact-project-body">
-          <p className="eyebrow">ARVP · 2022–2025</p><h3>Underwater robotics system design & leadership</h3>
-          <p>Over three years at ARVP, I designed and integrated electrical systems for three autonomous underwater robots and went from junior electrical member to electrical co-lead. In that role, I helped build and lead a 27-member electrical team, revamped onboarding, and supported 15 subsystem projects. In one year, we built two new robots and brought both to competition.</p>
-          <p className="compact-tech">System design · Team development · Electrical leadership</p>
+          <p className="eyebrow">ARVP · 2022–2025</p><h3>Designing electrical systems for three underwater robots</h3>
+          <p>I helped coordinate 15 subsystem projects and train new members to design circuit boards. We took both new AUVs to competition while keeping Arctos in service.</p>
+          <div className="story-links">
+            <a href="#/projects/arvp/new-platforms">Balancing two new builds with repairs to Arctos</a>
+            <a href="#/projects/arvp/battery-swaps">Battery swaps in under 5 minutes, down from about 30</a>
+            <a href="#/projects/arvp/team-development">How new members went from training to designing boards</a>
+          </div>
           <a className="project-cta" href="#/projects/arvp">Explore my time at ARVP <span aria-hidden="true">→</span></a>
         </div>
       </article>
@@ -22,7 +26,7 @@ export function Projects() {
         <div className="compact-project-image"><img src={asset('drone.webp')} width="832" height="547" loading="lazy" alt="Our collection drone, annotated with its onboard computing, camera, and collection hardware." /></div>
         <div className="compact-project-body">
           <p className="eyebrow">Capstone · 2024–2025 · Team project</p><h3>Semi-autonomous garbage collection drone</h3>
-          <p>I designed the hardware architecture, integrated Jetson and Pixhawk, and developed ROS 2 detection and target-alignment components.</p>
+          <p>My part of the project was getting the drone to detect and line up with a target. I designed the hardware architecture, connected the Jetson computer to the Pixhawk flight controller, and wrote the detection and alignment software in ROS 2.</p>
           <p className="project-result">We tested vision and manual pickup on the prototype and demonstrated flight controls in simulation.</p>
           <ExternalLink className="project-cta" href={links.drone}>Capstone repository</ExternalLink>
         </div>

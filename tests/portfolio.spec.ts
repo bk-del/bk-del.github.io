@@ -9,7 +9,7 @@ test('desktop project summaries, images, and accessibility', async ({ page }) =>
   page.on('response', response => { if (response.status() >= 400 && response.url().startsWith('http://127.0.0.1:5173')) errors.push(`${response.status()}: ${response.url()}`) })
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('BrendanFlynn')
-  for (const name of ['Underwater robotics system design & leadership', 'Semi-autonomous garbage collection drone']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+  for (const name of ['Designing electrical systems for three underwater robots', 'Semi-autonomous garbage collection drone']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   for (const image of await page.locator('img').all()) {
     await image.scrollIntoViewIfNeeded()
     await expect(image).toBeVisible()

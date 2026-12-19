@@ -164,3 +164,12 @@
 }
 
 .arvp-scorecard-photo--diagram { object-fit: contain; }
+
+.compact-about p + p { margin-top: 14px; }
+.compact-about p a, .story-links a { color: #bcdae8; text-decoration: underline; text-underline-offset: 4px; }
+.story-links { margin: 16px 0 24px; width: 100%; }
+.story-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; min-height: 44px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; text-decoration: none; }
+.story-links a::after { content: '→'; }
+.story-links a:hover, .compact-about p a:hover { color: white; }
+.about-arvp { display: inline-flex; gap: 14px; align-items: center; margin: 20px 0; padding-block: 10px; border-bottom: 1px solid #7799ab; color: #bcdae8; font-size: 16px; font-weight: 650; }
+.about-arvp:hover { color: white; border-color: currentColor; }

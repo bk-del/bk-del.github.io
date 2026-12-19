@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { asset, profile } from '../data/portfolio'
+import { asset } from '../data/portfolio'
 import { Arrow } from '../components/Primitives'
 import { AlpineSnow } from '../effects/AlpineSnow'
 
@@ -38,9 +38,7 @@ export function Hero({ motion }: { motion: boolean }) {
       <AlpineSnow motion={motion} progress={weatherProgress} />
       <div className="hero-copy">
         <h1>Brendan<br />Flynn</h1>
-        <p className="hero-statement">Robotics software and systems integration</p>
-        <p className="hero-education">{profile.degree} · {profile.minor}<br /><span>{profile.university}</span></p>
-        <a className="hero-cta" href="#projects">Explore my work <Arrow direction="right" /></a>
+        <p className="hero-statement">At Correct-AI, I develop LiDAR perception software for mining haul road assessment, integrating RTK GNSS/INS and synchronizing sensor data on NVIDIA Jetson.</p>
       </div>
       <div className="hero-footer">
         <a className="scroll-cue" href="#about"><span className="scroll-line" aria-hidden="true" />Scroll to explore<Arrow direction="down" /></a>
