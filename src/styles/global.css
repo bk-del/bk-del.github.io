@@ -314,14 +314,6 @@
   .nav a.nav-active::after {
     transform: scaleX(1);
   }
-  .nav a:last-child {
-    margin-left: 15px;
-    gap: 20px;
-  }
-  .nav .arrow {
-    width: 14px;
-    height: 14px;
-  }
   .menu-toggle {
     display: none;
   }
@@ -631,10 +623,6 @@
     .nav {
       gap: 22px;
     }
-    .nav a:last-child {
-      margin-left: 0;
-      gap: 12px;
-    }
     .brand {
       gap: 11px;
     }
@@ -724,13 +712,6 @@
     }
     .nav--open a::after {
       display: none;
-    }
-    .nav--open a:last-child {
-      justify-content: space-between;
-    }
-    .nav--open a .arrow {
-      width: 24px;
-      height: 24px;
     }
     .nav--open .nav-active {
       color: #a4c5d4;

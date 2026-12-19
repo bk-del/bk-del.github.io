@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { links, navigation } from '../data/portfolio'
-import { Arrow, MountainMark } from './Primitives'
+import { MountainMark } from './Primitives'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -121,7 +121,6 @@ export function Header() {
             onClick={() => navigate(item.id)}
           >
             {item.label}
-            {item.id === 'contact' && <Arrow />}
           </a>
         ))}
       </nav>
