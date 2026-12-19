@@ -17,7 +17,6 @@ export const navigation = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
 ]
 
 export const experience = [
@@ -70,7 +69,7 @@ export const experience = [
 ]
 
 export const stack = [
-  { category: 'Programming languages', items: ['C++', 'Python', 'C', 'Bash', 'SQL', 'MATLAB'] },
+  { category: 'Programming languages', items: ['C++', 'Python', 'C', 'Bash', 'MATLAB'] },
   {
     category: 'Robotics & perception',
     items: [
