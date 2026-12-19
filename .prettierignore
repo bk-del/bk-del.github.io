@@ -1,0 +1,6 @@
+package-lock.json
+public/
+asset-sources/
+.agents/
+.codex/
+.aws/

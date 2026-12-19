@@ -1,0 +1,11 @@
+{
+  "extends": "stylelint-config-recommended",
+  "overrides": [
+    {
+      "files": ["src/styles/compact.css"],
+      "rules": {
+        "no-descending-specificity": null
+      }
+    }
+  ]
+}

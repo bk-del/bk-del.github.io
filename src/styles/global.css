@@ -8,9 +8,8 @@
   img { max-width: 100%; height: auto; }
   button, input { font: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
-  button { color: inherit; }
+  button { color: inherit; border: 0; }
   a { color: inherit; text-decoration: none; }
-  button { border: 0; }
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
   ul, ol { padding: 0; }
@@ -54,16 +53,16 @@
   h2 { font-size: clamp(32px, 3.2vw, 49px); }
   p { text-wrap: pretty; }
   p + p { margin-top: 22px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .skip-link { position: fixed; top: 14px; left: 20px; z-index: 100; background: var(--paper); color: var(--ink); padding: 12px 22px; transform: translateY(-150%); }
   .skip-link:focus { transform: none; }
   .eyebrow { display: flex; gap: 15px; align-items: center; font: 400 10px/1.7 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #bcc7d0; }
   .eyebrow-line { width: 25px; height: 1px; background: currentColor; flex-shrink: 0; opacity: .7; }
   .text-link { display: inline-flex; gap: 20px; align-items: center; font-size: 12px; font-weight: 550; line-height: 1.5; min-height: 44px; }
+  .arrow { flex-shrink: 0; }
   .text-link .arrow { width: 16px; height: 16px; flex-shrink: 0; transition: transform .3s var(--ease); }
   .text-link:hover .arrow { transform: translate(3px, -3px); }
   .text-link:hover { color: #b5d2df; }
-  .arrow { flex-shrink: 0; }
   .arrow--right { rotate: 45deg; }
   .arrow--down { rotate: 135deg; }
   .status-dot { display: inline-block; width: 5px; height: 5px; background: #adc7bb; border-radius: 50%; vertical-align: middle; }
@@ -83,11 +82,11 @@
   .header-profiles { display: flex; align-items: center; }
   .header-profiles::before { content: ''; height: 20px; border-left: 1px solid var(--line); margin-right: 14px; }
   .header-profiles a { display: grid; place-items: center; width: 44px; height: 44px; color: #dbe4ed; }
-  .header-profiles a:hover { color: white; }
   .header-profiles svg { width: 19px; height: 19px; }
   .nav { margin-left: auto; display: flex; gap: clamp(20px, 2.8vw, 44px); align-items: center; }
   .nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; color: #c8cdd4; letter-spacing: .035em; transition: color .2s; }
   .nav a::after { content: ''; position: absolute; bottom: 6px; left: 0; right: 0; height: 1px; transform: scaleX(0); transform-origin: left; background: #c9dce6; transition: transform .3s var(--ease); }
+  .header-profiles a:hover { color: white; }
   .nav a:hover, .nav a.nav-active { color: #fff; }
   .nav a.nav-active::after { transform: scaleX(1); }
   .nav a:last-child { margin-left: 15px; gap: 20px; }
@@ -165,10 +164,9 @@
     :root { --gutter: 35px; scroll-padding-top: 95px; }
     .header { height: 76px; gap: 4px; }
     .header-profiles::before, .header--open .header-profiles { display: none; }
-    .menu-toggle { margin-left: auto; }
     .header--scrolled { height: 67px; }
     .header--open { background: #080e16; }
-    .menu-toggle { display: flex; gap: 18px; align-items: center; min-height: 44px; padding: 6px 0 6px 16px; background: transparent; font-size: 10px; z-index: 2; }
+    .menu-toggle { margin-left: auto; display: flex; gap: 18px; align-items: center; min-height: 44px; padding: 6px 0 6px 16px; background: transparent; font-size: 10px; z-index: 2; }
     .menu-glyph { display: flex; flex-direction: column; gap: 5px; width: 20px; }
     .menu-glyph i { height: 1px; background: #d5e0e6; width: 20px; transition: transform .2s; }
     .header--open .menu-glyph i:first-child { transform: translateY(3px) rotate(45deg); }
@@ -247,13 +245,9 @@
 }
 
 /* Content stays comfortably readable; tiny type is reserved for decorative field notes. */
-@layer responsive {
-}
 
 @layer motion {
   @keyframes haze-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
-  @media (prefers-reduced-motion: no-preference) {
-  }
   [data-motion='off'] { scroll-behavior: auto; }
   [data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { animation: none !important; transition: none !important; }
   [data-motion='off'] .alpine-scene, [data-motion='off'] .hero-copy { transform: none; will-change: auto; }
