@@ -81,7 +81,12 @@
   .header--scrolled { height: 73px; background: rgba(8,14,22,.94); backdrop-filter: blur(14px); }
   .brand { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
   .mountain-mark { flex-shrink: 0; }
-  .nav { display: flex; gap: clamp(20px, 2.8vw, 44px); align-items: center; }
+  .header-profiles { display: flex; align-items: center; }
+  .header-profiles::before { content: ''; height: 20px; border-left: 1px solid var(--line); margin-right: 14px; }
+  .header-profiles a { display: grid; place-items: center; width: 44px; height: 44px; color: #dbe4ed; }
+  .header-profiles a:hover { color: white; }
+  .header-profiles svg { width: 19px; height: 19px; }
+  .nav { margin-left: auto; display: flex; gap: clamp(20px, 2.8vw, 44px); align-items: center; }
   .nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; color: #c8cdd4; letter-spacing: .035em; transition: color .2s; }
   .nav a::after { content: ''; position: absolute; bottom: 6px; left: 0; right: 0; height: 1px; transform: scaleX(0); transform-origin: left; background: #c9dce6; transition: transform .3s var(--ease); }
   .nav a:hover, .nav a.nav-active { color: #fff; }
@@ -167,7 +172,9 @@
   }
   @media (max-width: 900px) {
     :root { --gutter: 35px; scroll-padding-top: 95px; }
-    .header { height: 76px; }
+    .header { height: 76px; gap: 4px; }
+    .header-profiles::before, .header--open .header-profiles { display: none; }
+    .menu-toggle { margin-left: auto; }
     .header--scrolled { height: 67px; }
     .header--open { background: #080e16; }
     .menu-toggle { display: flex; gap: 18px; align-items: center; min-height: 44px; padding: 6px 0 6px 16px; background: transparent; font-size: 10px; z-index: 2; }
@@ -248,7 +255,11 @@
     .motion-toggle { font-size: 7px; justify-self: end; padding-right: 0; }
     .back-to-top { justify-self: end; order: 5; font-size: 8px; }
   }
+  @media (max-width: 410px) {
+    .header .menu-toggle { gap: 8px; padding-left: 0; }
+  }
   @media (max-width: 370px) {
+    .brand span { display: none; }
     :root { --gutter: 20px; }
     .hero-copy { left: 20px; width: calc(100% - 40px); }
     .hero-copy h1 { font-size: 64px; }
