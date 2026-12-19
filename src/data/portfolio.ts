@@ -69,7 +69,7 @@ export const experience = [
 ]
 
 export const stack = [
-  { category: 'Programming languages', items: ['C++', 'Python', 'C', 'Bash', 'SQL', 'MATLAB'] },
+  { category: 'Programming languages', items: ['C++', 'Python', 'C', 'Bash', 'MATLAB'] },
   {
     category: 'Robotics & perception',
     items: [
