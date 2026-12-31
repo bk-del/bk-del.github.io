@@ -245,31 +245,30 @@ export function ArvpProject({ section }: { section?: string }) {
                 </h1>
                 <p className="arvp-lede">
                   As electrical co-lead, I helped build a 27-person team and coordinate 15 subsystem projects.
-                  In one year, we brought two new autonomous underwater vehicles to competition while keeping
-                  Arctos in service. Two earlier competitions shaped how we designed the electrical system.
+                  I designed removable battery pods for Arctos and set the electrical and mounting
+                  requirements for the CAN bus breakout board. In one year, ARVP brought two new autonomous
+                  underwater vehicles to competition while keeping Arctos in service.
                 </p>
                 <p className="arvp-lede">
                   <strong>RoboSub 2023.</strong> During our semifinal run, worn Anderson connectors slipped
-                  apart. The electronic speed controllers (ESCs) dropped out, taking four motors offline. We
-                  went on to finish third.
+                  apart. The electronic speed controllers (ESCs) dropped out, taking four motors offline. ARVP
+                  finished third.
                 </p>
                 <p className="arvp-lede">
-                  <strong>RoboSub 2024.</strong> We reached the finals with our highest semifinal score yet.
-                  Arctos’s hull failed during our last practice run. Litres of water flooded the electronics
-                  compartment, destroying our onboard computer and other electronics. Over the next five
-                  hours, we installed backup electronics and reworked the layout to fit a larger replacement
-                  Jetson. We worked until the last second and came close, but we couldn’t get Arctos back in
-                  the water.
+                  <strong>RoboSub 2024.</strong> ARVP reached the finals with its highest semifinal score to
+                  date. During the last practice run, Arctos’s hull failed. Water flooded the electronics
+                  compartment, destroying the onboard computer and other electronics. Despite five hours of
+                  repairs, we couldn’t get Arctos back in the water.
                 </p>
                 <p className="arvp-lede">
-                  <strong>The redesign.</strong> We built on our existing electrical platform with two goals
-                  in mind. We wanted to address every known point of failure and be ready to get back in the
-                  water between runs. We presented our proposed designs to ARVP alumni during preliminary
-                  design reviews (PDRs) to get their feedback.
+                  <strong>The redesign.</strong> Those two competitions shaped the priorities for the
+                  electrical redesign. The team aimed to address every known failure point and cut repair time
+                  between runs. ARVP alumni reviewed the proposed designs and provided feedback.
                 </p>
                 <p className="arvp-lede">
-                  We reworked cable routing and connector access, added leak detection and shutdown
-                  protection, and kept a complete backup system ready to swap in at any moment.
+                  I worked with the mechanical team to keep the electronics accessible after sealing the front
+                  lid. The electrical team rerouted cables, improved connector access, added leak detection
+                  and shutdown protection, and kept a complete backup system ready to swap in.
                 </p>
               </div>
               <figure className="arvp-vehicle">
